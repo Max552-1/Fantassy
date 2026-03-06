@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Team - Sports Fantasy</title>
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+  <!-- Fun confetti animation when someone wins! -->
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <!-- Login & Signup Forms - Hidden by default, shown when user clicks login/signup -->
+
+  <!-- Let users sign in to their account -->
+  <div class="auth-container" id="loginContainer">
+    <button class="close-auth" id="closeLogin">&times;</button>
+    <div class="auth-modal">
+      <div class="auth-header">
+        <div class="auth-logo">
+          <i class="fas fa-futbol"></i>
+        </div>
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-subtitle">Sign in to access your sports fantasy dashboard</p>
+      </div>
+      <form class="auth-form" id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="your@email.com" required>
+          <p class="error-message" id="loginEmailError">Please enter a valid email address</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">
+            Password
+            <span class="optional">Forgot password?</span>
+          </label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required>
+          <p class="error-message" id="loginPasswordError">Password must be at least 6 characters</p>
+        </div>
+        <div class="remember-me">
+          <input type="checkbox" id="rememberMe" checked>
+          <label for="rememberMe">Remember me</label>
+        </div>
+        <button type="submit" class="auth-btn">Sign In</button>
+        <div class="divider">
+          <div class="divider-line"></div>
+          <div class="divider-text">OR CONTINUE WITH</div>
+          <div class="divider-line"></div>
+        </div>
+        <div style="display: flex; gap: 16px;">
+          <button type="button" style="flex:1;padding:12px;background:#1877f2;color:white;border:none;border-radius:12px;font-weight:600;">
+            <i class="fab fa-facebook-f"></i> Facebook
+          </button>
+          <button type="button" style="flex:1;padding:12px;background:#db4437;color:white;border:none;border-radius:12px;font-weight:600;">
+            <i class="fab fa-google"></i> Google
+          </button>
+        </div>
+        <div class="auth-footer">
+          <p>Don't have an account? <span class="auth-switch" id="showSignup">Sign up</span></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- New users can create an account here -->
+  <div class="auth-container" id="signupContainer">
+    <button class="close-auth" id="closeSignup">&times;</button>
+    <div class="auth-modal">
+      <div class="auth-header">
+        <div class="auth-logo">
+          <i class="fas fa-futbol"></i>
+        </div>
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-subtitle">Join the fantasy sports league today</p>
+      </div>
+      <form class="auth-form" id="signupForm">
+        <div class="form-group">
+          <label class="form-label" for="signupName">Full Name</label>
+          <input type="text" id="signupName" class="form-input" placeholder="John Doe" required>
+          <p class="error-message" id="signupNameError">Please enter your full name</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" class="form-input" placeholder="your@email.com" required>
+          <p class="error-message" id="signupEmailError">Please enter a valid email address</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signupUsername">Username</label>
+          <input type="text" id="signupUsername" class="form-input" placeholder="@john_doe" required>
+          <p class="error-message" id="signupUsernameError">Username must be at least 4 characters</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" class="form-input" placeholder="••••••••" required>
+          <div class="password-strength">
+            <div class="password-strength-bar"></div>
+          </div>
+          <p class="error-message" id="signupPasswordError">Password must be at least 6 characters</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" class="form-input" placeholder="••••••••" required>
+          <p class="error-message" id="confirmPasswordError">Passwords must match</p>
+        </div>
+        <div class="remember-me">
+          <input type="checkbox" id="termsAgree" required>
+          <label for="termsAgree">I agree to the <span style="color:var(--primary);cursor:pointer;">Terms &amp; Conditions</span></label>
+        </div>
+        <button type="submit" class="auth-btn">Create Account</button>
+        <div class="auth-footer">
+          <p>Already have an account? <span class="auth-switch" id="showLogin">Sign in</span></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top bar with logo, navigation, and user menu -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-futbol"></i>
+          <span>Sports Fantasy</span>
+        </div>
+        <div class="sport-selector">
+          <button class="sport-btn active" data-sport="football">Football</button>
+          <button class="sport-btn" data-sport="cricket">Cricket</button>
+        </div>
+        <div class="nav-links" id="navLinks">
+          <a href="../index.html">Dashboard</a>
+          <a href="matches.html">Matches</a>
+          <a href="players.html">Players</a>
+          <a href="team.html" class="active">My Team</a>
+          <a href="leaderboard.html">Leaderboard</a>
+          <a href="news.html">News</a>
+          <a href="rules.html">Rules</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="profile.html">Profile</a>
+        </div>
+        <div class="user-actions">
+          <div class="auth-buttons" id="authButtons">
+            <button class="login-btn" id="openLogin">Login</button>
+            <button class="signup-btn" id="openSignup">Sign Up</button>
+          </div>
+          <div class="user-profile" id="userProfile" style="display:none;">
+            <div class="user-avatar" id="userAvatar">
+              <img src="../assets/default-avatar.jpg" alt="User">
+            </div>
+            <div class="user-name" id="userName">User</div>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main page content - only shows after login -->
+  <div class="main-content" id="mainContent">
+
+    <!-- My Team -->
+    <section class="section" id="my-team" style="background-color:#f0f4f8;">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">My Fantasy Team</h2>
+          <p class="section-subtitle">Your selected players for today's match</p>
+        </div>
+        <div class="team-actions">
+          <button class="team-action-btn active">Current Team</button>
+          <button class="team-action-btn">Team History</button>
+          <button class="team-action-btn">Predicted XI</button>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+  </div><!-- /.main-content -->
+
+  <!-- Load all the JavaScript to make this work -->
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+
+</body>
+</html>

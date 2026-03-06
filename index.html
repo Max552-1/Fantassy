@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports Fantasy Dashboard</title>
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Confetti Container for Winner Celebration -->
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <!-- ===== AUTHENTICATION SYSTEM ===== -->
+
+  <!-- Login Modal -->
+  <div class="auth-container" id="loginContainer">
+    <button class="close-auth" id="closeLogin">&times;</button>
+    <div class="auth-modal">
+      <div class="auth-header">
+        <div class="auth-logo">
+          <i class="fas fa-futbol"></i>
+        </div>
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-subtitle">Sign in to access your sports fantasy dashboard</p>
+      </div>
+      <form class="auth-form" id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="your@email.com" required>
+          <p class="error-message" id="loginEmailError">Please enter a valid email address</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">
+            Password
+            <span class="optional">Forgot password?</span>
+          </label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required>
+          <p class="error-message" id="loginPasswordError">Password must be at least 6 characters</p>
+        </div>
+        <div class="remember-me">
+          <input type="checkbox" id="rememberMe" checked>
+          <label for="rememberMe">Remember me</label>
+        </div>
+        <button type="submit" class="auth-btn">Sign In</button>
+        <div class="divider">
+          <div class="divider-line"></div>
+          <div class="divider-text">OR CONTINUE WITH</div>
+          <div class="divider-line"></div>
+        </div>
+        <div style="display: flex; gap: 16px;">
+          <button type="button" style="flex:1;padding:12px;background:#1877f2;color:white;border:none;border-radius:12px;font-weight:600;">
+            <i class="fab fa-facebook-f"></i> Facebook
+          </button>
+          <button type="button" style="flex:1;padding:12px;background:#db4437;color:white;border:none;border-radius:12px;font-weight:600;">
+            <i class="fab fa-google"></i> Google
+          </button>
+        </div>
+        <div class="auth-footer">
+          <p>Don't have an account? <span class="auth-switch" id="showSignup">Sign up</span></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div class="auth-container" id="signupContainer">
+    <button class="close-auth" id="closeSignup">&times;</button>
+    <div class="auth-modal">
+      <div class="auth-header">
+        <div class="auth-logo">
+          <i class="fas fa-futbol"></i>
+        </div>
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-subtitle">Join the fantasy sports league today</p>
+      </div>
+      <form class="auth-form" id="signupForm">
+        <div class="form-group">
+          <label class="form-label" for="signupName">Full Name</label>
+          <input type="text" id="signupName" class="form-input" placeholder="John Doe" required>
+          <p class="error-message" id="signupNameError">Please enter your full name</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" class="form-input" placeholder="your@email.com" required>
+          <p class="error-message" id="signupEmailError">Please enter a valid email address</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signupUsername">Username</label>
+          <input type="text" id="signupUsername" class="form-input" placeholder="@john_doe" required>
+          <p class="error-message" id="signupUsernameError">Username must be at least 4 characters</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" class="form-input" placeholder="••••••••" required>
+          <div class="password-strength">
+            <div class="password-strength-bar"></div>
+          </div>
+          <p class="error-message" id="signupPasswordError">Password must be at least 6 characters</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" class="form-input" placeholder="••••••••" required>
+          <p class="error-message" id="confirmPasswordError">Passwords must match</p>
+        </div>
+        <div class="remember-me">
+          <input type="checkbox" id="termsAgree" required>
+          <label for="termsAgree">I agree to the <span style="color:var(--primary);cursor:pointer;">Terms &amp; Conditions</span></label>
+        </div>
+        <button type="submit" class="auth-btn">Create Account</button>
+        <div class="auth-footer">
+          <p>Already have an account? <span class="auth-switch" id="showLogin">Sign in</span></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Player Detail Modal -->
+  <div class="player-detail-modal" id="playerDetailModal">
+    <button class="close-player-detail" id="closePlayerDetail">&times;</button>
+    <div class="player-detail-content" id="playerDetailContent">
+      <!-- Filled by JavaScript -->
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <!-- Logo -->
+        <div class="logo">
+          <i class="fas fa-futbol"></i>
+          <span>Sports Fantasy</span>
+        </div>
+
+        <!-- Center: Sport Toggle -->
+        <div class="sport-selector">
+          <button class="sport-btn active" data-sport="football">Football</button>
+          <button class="sport-btn" data-sport="cricket">Cricket</button>
+        </div>
+
+        <!-- Right: User Actions + Menu -->
+        <div class="header-right">
+          <div class="user-actions">
+            <div class="auth-buttons" id="authButtons">
+              <button class="login-btn" id="openLogin">Login</button>
+              <button class="signup-btn" id="openSignup">Sign Up</button>
+            </div>
+            <div class="user-profile" id="userProfile" style="display:none;">
+              <div class="user-avatar" id="userAvatar">
+                <img src="assets/default-avatar.jpg" alt="User">
+              </div>
+              <div class="user-name" id="userName">User</div>
+              <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+          </div>
+          <!-- Hamburger Menu -->
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile/Dropdown Menu -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-item active">Dashboard</a>
+        <a href="pages/matches.html" class="nav-item">Matches</a>
+        <a href="pages/players.html" class="nav-item">Players</a>
+        <a href="pages/team.html" class="nav-item">My Team</a>
+        <a href="pages/leaderboard.html" class="nav-item">Leaderboard</a>
+        <a href="pages/news.html" class="nav-item">News</a>
+        <a href="pages/rules.html" class="nav-item">Rules</a>
+        <a href="pages/about.html" class="nav-item">About</a>
+        <a href="pages/contact.html" class="nav-item">Contact</a>
+        <a href="pages/profile.html" class="nav-item">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT (hidden until logged in) ===== -->
+  <div class="main-content" id="mainContent">
+
+    <!-- Football Match Center -->
+    <section class="live-match football sport-content active" id="footballContent">
+      <div class="live-badge">LIVE</div>
+      <div class="container">
+        <div class="match-content">
+          <div class="teams-container">
+            <div class="team">
+              <div class="team-name">
+                <div class="team-flag argentina-flag"></div>
+                Argentina
+              </div>
+              <div class="team-score" id="argentinaScore">0</div>
+            </div>
+            <div class="vs-indicator">VS</div>
+            <div class="team">
+              <div class="team-name">
+                <div class="team-flag portugal-flag"></div>
+                Portugal
+              </div>
+              <div class="team-score" id="portugalScore">0</div>
+            </div>
+          </div>
+          <div class="match-stats">
+            <div class="stat-box">
+              <div class="stat-label">Time</div>
+              <div class="stat-value" id="matchTime">0:00</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Goals</div>
+              <div class="stat-value" id="totalGoals">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Yellow Cards</div>
+              <div class="stat-value" id="yellowCards">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Possession</div>
+              <div class="stat-value">50%</div>
+            </div>
+          </div>
+          <div class="match-timeline">
+            <div class="timeline-progress">
+              <div class="progress-bar" id="timeProgress"></div>
+            </div>
+            <div class="timeline-text" id="timelineText">First Half - 0:00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cricket Match Center -->
+    <section class="live-match cricket sport-content" id="cricketContent">
+      <div class="live-badge">LIVE</div>
+      <div class="container">
+        <div class="match-content">
+          <div class="teams-container">
+            <div class="team">
+              <div class="team-name">
+                <div class="team-flag india-flag"></div>
+                India
+              </div>
+              <div class="team-score" id="indiaScore">0/0</div>
+            </div>
+            <div class="vs-indicator">VS</div>
+            <div class="team">
+              <div class="team-name">
+                <div class="team-flag nepal-flag"></div>
+                Nepal
+              </div>
+              <div class="team-score" id="nepalScore">0/0</div>
+            </div>
+          </div>
+          <div class="match-stats">
+            <div class="stat-box">
+              <div class="stat-label">Overs</div>
+              <div class="stat-value" id="cricketOvers">0.0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Target</div>
+              <div class="stat-value" id="cricketTarget">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Run Rate</div>
+              <div class="stat-value" id="runRate">0.00</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Required RR</div>
+              <div class="stat-value required-rr" id="requiredRR">0.00</div>
+            </div>
+          </div>
+          <div class="match-timeline">
+            <div class="timeline-progress">
+              <div class="progress-bar" id="cricketProgress"></div>
+            </div>
+            <div class="timeline-text" id="cricketTimeline">Innings 1 - 0.0 overs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Stats -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Dashboard Overview</h2>
+          <p class="section-subtitle">Your fantasy team performance and key metrics</p>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Players Section -->
+    <section class="section" id="players">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Players List</h2>
+          <p class="section-subtitle">Select the best performers for your fantasy team</p>
+        </div>
+        <div class="controls">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="playerSearch" placeholder="Search players...">
+          </div>
+          <div class="filter-group">
+            <button class="filter-btn active" data-role="all">All</button>
+            <button class="filter-btn" data-role="forward">Forwards</button>
+            <button class="filter-btn" data-role="midfielder">Midfielders</button>
+            <button class="filter-btn" data-role="defender">Defenders</button>
+            <button class="filter-btn" data-role="goalkeeper">Goalkeepers</button>
+          </div>
+        </div>
+        <div class="players-grid" id="playersGrid"></div>
+      </div>
+    </section>
+
+    <!-- My Team -->
+    <section class="section" id="my-team" style="background-color:#f0f4f8;">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">My Fantasy Team</h2>
+          <p class="section-subtitle">Your selected players for today's match</p>
+        </div>
+        <div class="team-actions">
+          <button class="team-action-btn active">Current Team</button>
+          <button class="team-action-btn">Team History</button>
+          <button class="team-action-btn">Predicted XI</button>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="section" id="leaderboard">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Top Players Leaderboard</h2>
+          <p class="section-subtitle">Current season points leaders</p>
+        </div>
+        <div class="leaderboard-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Team</th>
+                <th>Role</th>
+                <th>Points</th>
+                <th>Form</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section on Dashboard -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">About Sports Fantasy</h2>
+          <p class="section-subtitle">Learn more about our platform</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px;">
+          <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 12px; color: white;">
+            <i class="fas fa-gamepad" style="font-size: 32px; margin-bottom: 16px; display: block;"></i>
+            <h3 style="margin: 16px 0 12px 0;">What We Do</h3>
+            <p style="margin: 0; line-height: 1.6;">We bring fantasy sports to life with real-time match tracking, live player updates, and competitive leaderboards for football and cricket fans worldwide.</p>
+          </div>
+          <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 30px; border-radius: 12px; color: white;">
+            <i class="fas fa-star" style="font-size: 32px; margin-bottom: 16px; display: block;"></i>
+            <h3 style="margin: 16px 0 12px 0;">Why Choose Us</h3>
+            <p style="margin: 0; line-height: 1.6;">Experience the thrill of building your dream team, competing with friends, and winning rewards. We make fantasy sports fun, fair, and accessible to everyone.</p>
+          </div>
+          <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 30px; border-radius: 12px; color: white;">
+            <i class="fas fa-shield-alt" style="font-size: 32px; margin-bottom: 16px; display: block;"></i>
+            <h3 style="margin: 16px 0 12px 0;">Safe & Secure</h3>
+            <p style="margin: 0; line-height: 1.6;">Your data and account are protected with industry-leading security measures. Play with confidence knowing your information is safe with us.</p>
+          </div>
+        </div>
+        <div style="background: #f0f4f8; padding: 30px; border-radius: 12px; margin-top: 40px; text-align: center;">
+          <h3>Learn More About Our Mission</h3>
+          <p style="margin: 12px 0 20px 0; color: #666;">Discover our full story and vision for the future of fantasy sports</p>
+          <a href="pages/about.html" style="display: inline-block; padding: 12px 32px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">View Full About Page</a>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.main-content -->
+
+  <!-- JavaScript -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

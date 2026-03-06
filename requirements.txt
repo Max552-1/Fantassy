@@ -1,0 +1,43 @@
+# ============================================================
+# Sports Fantasy Dashboard — External Dependencies
+# ============================================================
+# This is a pure HTML/CSS/JavaScript project.
+# No build tool or package manager is required to run it.
+# Simply open index.html in a browser.
+#
+# All runtime dependencies below are loaded via CDN.
+# ============================================================
+
+# ── ICONS ────────────────────────────────────────────────────
+Font Awesome 6.5.0
+  CDN : https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css
+  Used: Navigation icons, sport icons, stat icons, social login buttons
+
+# ── AVATAR / PLAYER IMAGES ──────────────────────────────────
+Random User API  (no account required)
+  URL : https://randomuser.me/api/portraits/men/{n}.jpg
+  Used: Player card photos, user profile avatar
+
+# ── NO BACKEND / SERVER REQUIRED ────────────────────────────
+# Authentication state is persisted in browser localStorage.
+# Match simulations run entirely in the browser via setInterval.
+
+# ── OPTIONAL: LOCAL DEVELOPMENT ─────────────────────────────
+# To avoid mixed-content warnings when serving locally, use
+# any static file server, for example:
+#
+#   Python 3:
+#     python -m http.server 8080
+#
+#   Node.js (npx):
+#     npx serve .
+#
+#   VS Code:
+#     Live Server extension → right-click index.html → Open with Live Server
+
+# ── BROWSER SUPPORT ─────────────────────────────────────────
+# Chrome  90+
+# Firefox 88+
+# Safari  14+
+# Edge    90+
+# (Uses CSS custom properties, Grid, Flexbox, ES6+)
